@@ -71,7 +71,7 @@
 
 //   return (
 //     <nav
-//       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 
+//       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
 //   ${
 //     isScrolled
 //       ? "bg-white/95 backdrop-blur-md shadow-lg after:content-[''] after:block after:h-[2px] after:bg-gradient-to-r after:from-blue-600 after:to-purple-600 after:absolute after:bottom-0 after:left-0 after:right-0"
@@ -1145,6 +1145,7 @@ import {
   Navigation as NavIcon,
   History,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const useTypewriter = (text, speed = 100) => {
   const [displayText, setDisplayText] = useState("");
@@ -1183,6 +1184,7 @@ const useInView = (threshold = 0.1) => {
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -1204,7 +1206,11 @@ const Navigation = () => {
             <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
               <MapPin className="w-6 h-6 text-white" />
             </div>
-            <span className={`text-xl font-bold ${isScrolled ? "text-white" : "text-white"}`}>
+            <span
+              className={`text-xl font-bold ${
+                isScrolled ? "text-white" : "text-white"
+              }`}
+            >
               FenceTrack
             </span>
           </div>
@@ -1219,7 +1225,11 @@ const Navigation = () => {
                 {item}
               </a>
             ))}
-            <button className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 font-semibold rounded-full hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+            {/* Main Navigation Button */}
+            <button
+              onClick={() => navigate("/login")}
+              className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2 font-semibold rounded-full hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+            >
               Dashboard
             </button>
           </div>
@@ -1228,7 +1238,11 @@ const Navigation = () => {
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden text-white"
           >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
           </button>
         </div>
 
@@ -1237,7 +1251,7 @@ const Navigation = () => {
             {["Features", "How It Works", "Pricing", "Contact"].map((item) => (
               <a
                 key={item}
-                href={`#${item.toLowerCase().replace(" ", "-")}`}
+                href={`#${item.toLowerCase().replace(/\s+/g, "-")}`} // 👈 Use the robust RegExp
                 className="block px-4 py-2 text-white/80 hover:text-white hover:bg-white/10"
                 onClick={() => setIsMenuOpen(false)}
               >
@@ -1245,7 +1259,10 @@ const Navigation = () => {
               </a>
             ))}
             <div className="px-4 pt-2">
-              <button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 font-semibold rounded-full hover:shadow-lg transition-all">
+              <button
+                onClick={() => navigate("/login")}
+                className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-2 font-semibold rounded-full hover:shadow-lg transition-all"
+              >
                 Dashboard
               </button>
             </div>
@@ -1257,6 +1274,7 @@ const Navigation = () => {
 };
 
 const HeroSection = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
   const typewriterText = useTypewriter("Loved Child and Parents.", 150);
 
@@ -1308,7 +1326,9 @@ const HeroSection = () => {
           className={`absolute inset-0 bg-gradient-to-br ${
             slide.bg
           } transition-all duration-1000 ${
-            index === currentSlide ? "opacity-100 scale-100" : "opacity-0 scale-105"
+            index === currentSlide
+              ? "opacity-100 scale-100"
+              : "opacity-0 scale-105"
           }`}
         >
           <div className="flex items-center justify-center h-full text-white text-center px-4">
@@ -1333,13 +1353,15 @@ const HeroSection = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <button className="group bg-white text-gray-800 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 flex items-center space-x-2 transform hover:scale-105 cursor-pointer shadow-lg">
+                <button 
+                onClick={() => navigate("/login")}
+                className="group bg-white text-gray-800 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-all duration-300 flex items-center space-x-2 transform hover:scale-105 cursor-pointer shadow-lg">
                   <span>Start Tracking Now</span>
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button className="group border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-gray-800 transition-all duration-300 flex items-center space-x-2 cursor-pointer">
                   <Play className="w-5 h-5" />
-                  <span>Watch Demo</span>
+                  <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">Watch Demo</a>
                 </button>
               </div>
             </div>
@@ -1353,7 +1375,9 @@ const HeroSection = () => {
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={`w-4 h-4 rounded-full transition-all duration-300 ${
-              index === currentSlide ? "bg-white scale-110" : "bg-white/50 hover:bg-white/70"
+              index === currentSlide
+                ? "bg-white scale-110"
+                : "bg-white/50 hover:bg-white/70"
             }`}
           />
         ))}
@@ -1375,43 +1399,53 @@ const FeaturesSection = () => {
     {
       icon: <MapPin className="w-8 h-8" />,
       title: "Real-Time Location Tracking",
-      description: "Get precise GPS coordinates updated every few seconds with battery-efficient technology.",
+      description:
+        "Get precise GPS coordinates updated every few seconds with battery-efficient technology.",
       color: "from-blue-500 to-blue-600",
     },
     {
       icon: <Shield className="w-8 h-8" />,
       title: "Smart Geo-Fencing",
-      description: "Create virtual boundaries and receive instant alerts when devices enter or exit safe zones.",
+      description:
+        "Create virtual boundaries and receive instant alerts when devices enter or exit safe zones.",
       color: "from-green-500 to-green-600",
     },
     {
       icon: <AlertTriangle className="w-8 h-8" />,
       title: "Emergency Alerts",
-      description: "Immediate notifications for panic button activation or unusual movement patterns.",
+      description:
+        "Immediate notifications for panic button activation or unusual movement patterns.",
       color: "from-red-500 to-red-600",
     },
     {
       icon: <Clock className="w-8 h-8" />,
       title: "Location History",
-      description: "Access detailed movement history with timestamps and route visualization.",
+      description:
+        "Access detailed movement history with timestamps and route visualization.",
       color: "from-purple-500 to-purple-600",
     },
     {
       icon: <Users className="w-8 h-8" />,
       title: "Family Sharing",
-      description: "Connect multiple family members and share location data securely.",
+      description:
+        "Connect multiple family members and share location data securely.",
       color: "from-pink-500 to-pink-600",
     },
     {
       icon: <Zap className="w-8 h-8" />,
       title: "Long Battery Life",
-      description: "Advanced power management ensures weeks of tracking on a single charge.",
+      description:
+        "Advanced power management ensures weeks of tracking on a single charge.",
       color: "from-yellow-500 to-yellow-600",
     },
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900" id="features">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900"
+      id="features"
+    >
       <div className="container mx-auto px-4">
         <div
           className={`text-center mb-16 transform transition-all duration-1000 ${
@@ -1422,7 +1456,8 @@ const FeaturesSection = () => {
             Powerful Features for Complete Peace of Mind
           </h2>
           <p className="text-xl text-white/70 max-w-3xl mx-auto">
-            Our advanced GPS tracking technology combines precision, reliability, and ease of use to keep your loved ones safe.
+            Our advanced GPS tracking technology combines precision,
+            reliability, and ease of use to keep your loved ones safe.
           </p>
         </div>
 
@@ -1431,7 +1466,9 @@ const FeaturesSection = () => {
             <div
               key={index}
               className={`bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 transform ${
-                isInView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+                isInView
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-10 opacity-0"
               } hover:scale-105 hover:bg-white/20 group`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
@@ -1461,25 +1498,32 @@ const HowItWorksSection = () => {
     {
       step: "01",
       title: "Setup Device",
-      description: "Simply attach our compact GPS tracker to any item or give it to your loved one.",
+      description:
+        "Simply attach our compact GPS tracker to any item or give it to your loved one.",
       icon: <MapPin className="w-8 h-8" />,
     },
     {
       step: "02",
       title: "Configure Home",
-      description: "Download our mobile Home and set up geofences, contacts, and preferences.",
+      description:
+        "Download our mobile Home and set up geofences, contacts, and preferences.",
       icon: <Shield className="w-8 h-8" />,
     },
     {
       step: "03",
       title: "Stay Connected",
-      description: "Monitor real-time locations, receive alerts, and maintain peace of mind.",
+      description:
+        "Monitor real-time locations, receive alerts, and maintain peace of mind.",
       icon: <Heart className="w-8 h-8" />,
     },
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900" id="how-it-works">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900"
+      id="how-it-works"
+    >
       <div className="container mx-auto px-4">
         <div
           className={`text-center mb-16 transform transition-all duration-1000 ${
@@ -1499,11 +1543,19 @@ const HowItWorksSection = () => {
             <div
               key={index}
               className={`flex flex-col lg:flex-row items-center mb-16 last:mb-0 transform transition-all duration-1000 ${
-                isInView ? "translate-x-0 opacity-100" : index % 2 === 0 ? "-translate-x-10 opacity-0" : "translate-x-10 opacity-0"
+                isInView
+                  ? "translate-x-0 opacity-100"
+                  : index % 2 === 0
+                  ? "-translate-x-10 opacity-0"
+                  : "translate-x-10 opacity-0"
               }`}
               style={{ transitionDelay: `${index * 200}ms` }}
             >
-              <div className={`flex-1 justify-between ${index % 2 === 0 ? "lg:order-1" : "lg:order-2"} mb-8 lg:mb-0`}>
+              <div
+                className={`flex-1 justify-between ${
+                  index % 2 === 0 ? "lg:order-1" : "lg:order-2"
+                } mb-8 lg:mb-0`}
+              >
                 <div className="text-center lg:text-left">
                   <div className="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white text-2xl font-bold px-6 py-3 rounded-full mb-6 shadow-lg">
                     {step.step}
@@ -1517,7 +1569,11 @@ const HowItWorksSection = () => {
                 </div>
               </div>
 
-              <div className={`flex-1 ${index % 2 === 0 ? "lg:order-2" : "lg:order-1"} flex justify-center`}>
+              <div
+                className={`flex-1 ${
+                  index % 2 === 0 ? "lg:order-2" : "lg:order-1"
+                } flex justify-center`}
+              >
                 <div className="w-64 h-64 bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl flex items-center justify-center hover:scale-105 transition-transform duration-300">
                   <div className="w-24 h-24 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
                     {step.icon}
@@ -1539,28 +1595,35 @@ const TestimonialsSection = () => {
     {
       name: "Aarti Sharma",
       role: "Mother of 2",
-      content: "FenceTrack gave me the peace of mind I needed. I always know where my children are.",
+      content:
+        "FenceTrack gave me the peace of mind I needed. I always know where my children are.",
       rating: 5,
       avatar: "👩‍💼",
     },
     {
       name: "Ravi Menon",
       role: "Caregiver",
-      content: "Taking care of my elderly father became so much easier with instant alerts.",
+      content:
+        "Taking care of my elderly father became so much easier with instant alerts.",
       rating: 5,
       avatar: "👨‍💻",
     },
     {
       name: "Sneha Iyer",
       role: "Pet Owner",
-      content: "My dog loves to explore, but now I never worry about losing him.",
+      content:
+        "My dog loves to explore, but now I never worry about losing him.",
       rating: 5,
       avatar: "👩‍🎓",
     },
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900" id="testimonials">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900"
+      id="testimonials"
+    >
       <div className="container mx-auto px-4">
         <div
           className={`text-center mb-16 transform transition-all duration-1000 ${
@@ -1570,7 +1633,9 @@ const TestimonialsSection = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             What Our Customers Say
           </h2>
-          <p className="text-xl text-white/70">Join thousands of families who trust FenceTrack</p>
+          <p className="text-xl text-white/70">
+            Join thousands of families who trust FenceTrack
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -1578,7 +1643,9 @@ const TestimonialsSection = () => {
             <div
               key={index}
               className={`bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 transform ${
-                isInView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+                isInView
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-10 opacity-0"
               } hover:scale-105 hover:bg-white/20`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
@@ -1592,7 +1659,10 @@ const TestimonialsSection = () => {
 
               <div className="flex mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
+                  <Star
+                    key={i}
+                    className="w-5 h-5 text-yellow-400 fill-current"
+                  />
                 ))}
               </div>
 
@@ -1615,7 +1685,13 @@ const PricingSection = () => {
       name: "Basic",
       price: "$9.99",
       period: "/month",
-      features: ["Real-time GPS tracking", "2 geofence zones", "Basic alerts", "Mobile Home access", "Email support"],
+      features: [
+        "Real-time GPS tracking",
+        "2 geofence zones",
+        "Basic alerts",
+        "Mobile Home access",
+        "Email support",
+      ],
       popular: false,
       color: "from-blue-500 to-blue-600",
     },
@@ -1623,7 +1699,14 @@ const PricingSection = () => {
       name: "Family",
       price: "$19.99",
       period: "/month",
-      features: ["Up to 5 devices", "Unlimited geofences", "Advanced alerts", "Location history", "Priority support", "Family sharing"],
+      features: [
+        "Up to 5 devices",
+        "Unlimited geofences",
+        "Advanced alerts",
+        "Location history",
+        "Priority support",
+        "Family sharing",
+      ],
       popular: true,
       color: "from-purple-500 to-purple-600",
     },
@@ -1631,14 +1714,25 @@ const PricingSection = () => {
       name: "Enterprise",
       price: "$39.99",
       period: "/month",
-      features: ["Unlimited devices", "Custom geofences", "API access", "Advanced analytics", "24/7 phone support", "Custom integrations"],
+      features: [
+        "Unlimited devices",
+        "Custom geofences",
+        "API access",
+        "Advanced analytics",
+        "24/7 phone support",
+        "Custom integrations",
+      ],
       popular: false,
       color: "from-green-500 to-green-600",
     },
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900" id="pricing">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900"
+      id="pricing"
+    >
       <div className="container mx-auto px-4">
         <div
           className={`text-center mb-16 transform transition-all duration-1000 ${
@@ -1648,7 +1742,9 @@ const PricingSection = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Choose Your Plan
           </h2>
-          <p className="text-xl text-white/70">Flexible pricing options to fit your needs</p>
+          <p className="text-xl text-white/70">
+            Flexible pricing options to fit your needs
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -1656,8 +1752,14 @@ const PricingSection = () => {
             <div
               key={index}
               className={`relative bg-white/10 backdrop-blur-md border rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 transform ${
-                isInView ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-              } ${plan.popular ? "scale-105 border-purple-500/60 hover:bg-white/20" : "border-white/20 hover:bg-white/20"}`}
+                isInView
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-10 opacity-0"
+              } ${
+                plan.popular
+                  ? "scale-105 border-purple-500/60 hover:bg-white/20"
+                  : "border-white/20 hover:bg-white/20"
+              }`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               {plan.popular && (
@@ -1708,7 +1810,11 @@ const ContactSection = () => {
   const [ref, isInView] = useInView(0.08);
 
   return (
-    <section ref={ref} className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900" id="contact">
+    <section
+      ref={ref}
+      className="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900"
+      id="contact"
+    >
       <div className="container mx-auto px-4">
         <div
           className={`text-center mb-16 transform transition-all duration-1000 ${
@@ -1726,7 +1832,9 @@ const ContactSection = () => {
         <div className="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
           <div
             className={`transform transition-all duration-1000 ${
-              isInView ? "translate-x-0 opacity-100" : "-translate-x-10 opacity-0"
+              isInView
+                ? "translate-x-0 opacity-100"
+                : "-translate-x-10 opacity-0"
             }`}
           >
             <h3 className="text-2xl font-bold text-white mb-6">
@@ -1756,7 +1864,9 @@ const ContactSection = () => {
             </div>
 
             <div className="mt-12">
-              <h4 className="font-bold text-white mb-4">Why Choose FenceTrack?</h4>
+              <h4 className="font-bold text-white mb-4">
+                Why Choose FenceTrack?
+              </h4>
               <ul className="space-y-2">
                 {[
                   "99.9% uptime guarantee",
@@ -1775,7 +1885,9 @@ const ContactSection = () => {
 
           <div
             className={`bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-xl transform transition-all duration-1000 ${
-              isInView ? "translate-x-0 opacity-100" : "translate-x-10 opacity-0"
+              isInView
+                ? "translate-x-0 opacity-100"
+                : "translate-x-10 opacity-0"
             }`}
             style={{ transitionDelay: "200ms" }}
           >
@@ -1835,7 +1947,9 @@ const Footer = () => {
               </div>
               <span className="text-lg font-bold text-white">FenceTrack</span>
             </div>
-            <p className="text-white/60 text-sm">Real-time GPS tracking for peace of mind.</p>
+            <p className="text-white/60 text-sm">
+              Real-time GPS tracking for peace of mind.
+            </p>
           </div>
 
           <div>
@@ -1843,7 +1957,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {["Features", "Pricing", "Security", "FAQ"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/60 hover:text-white transition-colors text-sm">
+                  <a
+                    href="#"
+                    className="text-white/60 hover:text-white transition-colors text-sm"
+                  >
                     {item}
                   </a>
                 </li>
@@ -1856,7 +1973,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {["About", "Blog", "Careers", "Contact"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/60 hover:text-white transition-colors text-sm">
+                  <a
+                    href="#"
+                    className="text-white/60 hover:text-white transition-colors text-sm"
+                  >
                     {item}
                   </a>
                 </li>
@@ -1869,7 +1989,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {["Privacy", "Terms", "Security", "Compliance"].map((item) => (
                 <li key={item}>
-                  <a href="#" className="text-white/60 hover:text-white transition-colors text-sm">
+                  <a
+                    href="#"
+                    className="text-white/60 hover:text-white transition-colors text-sm"
+                  >
                     {item}
                   </a>
                 </li>
@@ -1883,13 +2006,22 @@ const Footer = () => {
             &copy; 2024 FenceTrack. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
-            <a href="#" className="text-white/60 hover:text-white transition-colors">
+            <a
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
               <span className="text-sm">Twitter</span>
             </a>
-            <a href="#" className="text-white/60 hover:text-white transition-colors">
+            <a
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
               <span className="text-sm">Facebook</span>
             </a>
-            <a href="#" className="text-white/60 hover:text-white transition-colors">
+            <a
+              href="#"
+              className="text-white/60 hover:text-white transition-colors"
+            >
               <span className="text-sm">Instagram</span>
             </a>
           </div>
